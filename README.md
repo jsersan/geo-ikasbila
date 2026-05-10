@@ -1,2 +1,1 @@
-# openlayer-ikasbila
-# geo-ikasbila
+
