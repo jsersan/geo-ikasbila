@@ -1,0 +1,247 @@
+// ============================================================
+//  Buscador de Centros OpenLayer Euskadi — Estilos SCSS
+//  Estructura: scss/styles.scss  →  compilar a css/styles.css
+//  Comando:  sass scss/styles.scss css/styles.css --style=expanded
+// ============================================================
+
+// ─── Variables ──────────────────────────────────────────────
+$color-primary:    #17a2b8;
+$color-primary-dk: #0d6efd;
+$color-success:    #28a745;
+$color-warning:    #ffc107;
+$color-danger:     #dc3545;
+$color-text:       #555;
+$color-text-light: #888;
+$color-border:     #e0e0e0;
+$color-white:      #fff;
+
+$radius-sm:   6px;
+$radius-md:   8px;
+$radius-lg:   12px;
+$radius-pill: 20px;
+
+$shadow-navbar:  0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-control: 0 2px 12px rgba(0, 0, 0, 0.18);
+
+$font-size-xs:  10px;
+$font-size-sm:  11px;
+$font-size-md:  12px;
+$font-size-nav: 14px;
+
+// ─── Mixins ─────────────────────────────────────────────────
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+}
+
+@mixin dot($color) {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+// ─── Reset y base ───────────────────────────────────────────
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+// ─── Mapa ───────────────────────────────────────────────────
+#map {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+}
+
+#mapcontainer {
+    padding-top: 56px;
+    float: right;
+}
+
+#footer {
+    width: 24px;
+    position: absolute;
+    bottom: 0;
+    padding-left: 5px;
+}
+
+// ─── Popover ────────────────────────────────────────────────
+.popover-content {
+    width: 500px;
+    font-size: 0.9rem;
+}
+
+// Fila de distancia dentro del popup del marcador
+.popup-distance {
+    color: $color-primary;
+    font-weight: 600;
+
+    span {
+        font-weight: 400;
+        color: $color-text;
+    }
+}
+
+// ─── Navbar ─────────────────────────────────────────────────
+.navbar {
+    box-shadow: $shadow-navbar;
+}
+
+// ─── Selector de idioma ─────────────────────────────────────
+.language-selector {
+    position: relative;
+    display: inline-flex;
+    background-color: rgba($color-white, 0.1);
+    border-radius: $radius-md;
+    padding: 4px;
+    gap: 4px;
+}
+
+.lang-btn {
+    padding: 6px 16px;
+    border: none;
+    background-color: transparent;
+    color: rgba($color-white, 0.7);
+    cursor: pointer;
+    border-radius: $radius-sm;
+    font-weight: 500;
+    font-size: $font-size-nav;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 1;
+
+    &:hover {
+        color: rgba($color-white, 0.9);
+        background-color: rgba($color-white, 0.1);
+    }
+
+    &.active {
+        background-color: rgba($color-white, 0.95);
+        color: $color-primary;
+        box-shadow: $shadow-navbar;
+    }
+}
+
+// ─── Control de distancia ───────────────────────────────────
+#distance-control {
+    position: absolute;
+    bottom: 24px;
+    right: 16px;
+    z-index: 1000;
+    background: rgba($color-white, 0.95);
+    border-radius: $radius-lg;
+    padding: 10px 16px 8px 16px;
+    box-shadow: $shadow-control;
+    min-width: 220px;
+    max-width: 270px;
+    display: none; // oculto hasta tener geolocalización
+
+    &.visible { display: block; }
+
+    .dc-header {
+        @include flex-between;
+        margin-bottom: 6px;
+        gap: 8px;
+    }
+
+    .dc-title {
+        font-size: $font-size-md;
+        font-weight: 600;
+        color: $color-text;
+        white-space: nowrap;
+    }
+
+    .dc-badge {
+        font-size: $font-size-md;
+        font-weight: 700;
+        color: $color-white;
+        background: $color-primary;
+        border-radius: $radius-pill;
+        padding: 1px 10px;
+        min-width: 52px;
+        text-align: center;
+    }
+
+    .dc-toggle {
+        @include flex-center;
+        gap: 6px;
+        font-size: $font-size-md;
+        color: $color-text;
+        cursor: pointer;
+        margin-bottom: 4px;
+    }
+}
+
+// ─── Slider ─────────────────────────────────────────────────
+#rango-distancia {
+    width: 100%;
+    accent-color: $color-primary;
+    cursor: pointer;
+    height: 4px;
+    margin: 2px 0 0 0;
+}
+
+// ─── Estado de geolocalización ──────────────────────────────
+#geo-status {
+    @include flex-center;
+    font-size: $font-size-sm;
+    color: $color-text-light;
+    margin-top: 4px;
+    gap: 4px;
+
+    &.error { color: $color-danger; }
+}
+
+#geo-dot {
+    @include dot($color-success);
+
+    &.loading {
+        background: $color-warning;
+        animation: pulse 1s infinite;
+    }
+
+    &.error { background: $color-danger; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+// ─── Municipios con centros en rango ────────────────────────
+#dc-municipios {
+    display: none;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid $color-border;
+    font-size: $font-size-sm;
+    color: $color-text;
+    line-height: 1.5;
+    overflow: visible;
+    transition: height 0.25s ease;
+
+    &.visible { display: block; }
+
+    .dc-muni-label {
+        font-weight: 600;
+        color: $color-primary;
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    // Municipios recién añadidos al ampliar el radio
+    strong {
+        color: $color-primary-dk;
+        font-weight: 700;
+    }
+}
